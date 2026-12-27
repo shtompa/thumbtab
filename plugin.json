@@ -1,6 +1,6 @@
 {
-  "name": "autopilot",
-  "displayName": "Autopilot",
+  "name": "thumbtab",
+  "displayName": "ThumbTab",
   "description": "35 lean, plain-English AI agent skills for spending fewer tokens, fighting context rot, converting files/images to Markdown, and shipping cleaner code across Antigravity, Claude Code, Cursor, and Codex.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

@@ -1,7 +1,7 @@
 {
-  "name": "autopilot",
-  "version": "1.2.0",
+  "name": "thumbtab",
+  "version": "1.0.0",
   "description": "35 lean, plain-English AI agent skills for saving tokens, converting files/images to Markdown, and shipping cleaner code.",
-  "repository": "https://github.com/shtompa/autopilot",
+  "repository": "https://github.com/shtompa/thumbtab",
   "contextFileName": "GEMINI.md"
 }

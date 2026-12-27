@@ -1,14 +1,14 @@
 {
-  "name": "autopilot-marketplace",
+  "name": "thumbtab-marketplace",
   "owner": {
     "name": "shtompa",
     "url": "https://github.com/shtompa"
   },
   "plugins": [
     {
-      "name": "autopilot",
+      "name": "thumbtab",
       "description": "35 lean, plain-English AI agent skills for saving tokens, converting files/images to Markdown, and shipping cleaner code.",
-      "version": "1.2.0",
+      "version": "1.0.0",
       "source": {
         "source": "local",
         "path": "./"

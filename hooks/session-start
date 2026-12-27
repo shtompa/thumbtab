@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # SessionStart hook for Claude Code / Cursor / Codex compatible runtimes.
-# Injects the lean autopilot bootstrap rule (rules/using-best-skill.md) into session context.
+# Injects the lean thumbtab bootstrap rule (rules/using-best-skill.md) into session context.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PLUGIN_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"

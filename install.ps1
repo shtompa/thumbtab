@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Cross-tool PowerShell installer for autopilot skills.
+Cross-tool PowerShell installer for thumbtab skills.
 Supports: antigravity, claude, codex, cursor, all
 #>
 param(

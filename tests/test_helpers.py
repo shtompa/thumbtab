@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency unit tests for autopilot helpers, rule sync, hooks, routing, and installer."""
+"""Zero-dependency unit tests for thumbtab helpers, rule sync, hooks, routing, and installer."""
 from __future__ import annotations
 
 import base64
@@ -30,7 +30,7 @@ def run_py(script: Path, *args: str, env: dict[str, str] | None = None, input_te
     )
 
 
-class AutopilotHelpersTest(unittest.TestCase):
+class ThumbTabHelpersTest(unittest.TestCase):
     def test_file_to_markdown_html_csv_json_docx_and_cache(self) -> None:
         script = SKILLS / "file-to-markdown" / "scripts" / "to_markdown.py"
         with tempfile.TemporaryDirectory() as tmp:

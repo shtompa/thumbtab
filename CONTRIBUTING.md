@@ -1,6 +1,6 @@
-# Contributing to autopilot
+# Contributing to thumbtab
 
-Thanks for helping keep **autopilot** lean, plain-English, and reliable.
+Thanks for helping keep **thumbtab** lean, plain-English, and reliable.
 
 ## Skill Standards
 

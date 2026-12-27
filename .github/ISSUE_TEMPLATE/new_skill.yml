@@ -1,5 +1,5 @@
 name: New Skill Proposal
-description: Propose a new lean, plain-English skill for autopilot.
+description: Propose a new lean, plain-English skill for thumbtab.
 labels: ["enhancement"]
 body:
   - type: input

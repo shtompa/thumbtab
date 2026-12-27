@@ -1,12 +1,12 @@
 {
-  "name": "autopilot",
-  "version": "1.2.0",
+  "name": "thumbtab",
+  "version": "1.0.0",
   "description": "35 lean, plain-English AI agent skills for spending fewer tokens, fighting context rot, converting files/images to Markdown, and shipping cleaner code.",
   "author": {
     "name": "shtompa",
     "url": "https://github.com/shtompa"
   },
-  "repository": "https://github.com/shtompa/autopilot",
+  "repository": "https://github.com/shtompa/thumbtab",
   "license": "MIT",
   "keywords": [
     "agent-skills",

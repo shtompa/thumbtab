@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Cross-tool installer for autopilot skills.
+# Cross-tool installer for thumbtab skills.
 # Supports: antigravity, claude, codex, cursor, all
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

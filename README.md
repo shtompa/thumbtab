@@ -1,6 +1,6 @@
-# autopilot
+# thumbtab
 
-**35 lean, plain-English AI agent skills** for spending fewer tokens, fighting context rot, and shipping cleaner code on rails.
+**35 lean, plain-English AI agent skills** — jump straight to the 1 skill you need, spend fewer tokens, fight context rot, and ship cleaner code.
 
 Works with **Google Antigravity**, **Claude Code**, **OpenAI Codex CLI**, **Cursor**, and any agent that reads `SKILL.md`.
 
@@ -10,16 +10,16 @@ Works with **Google Antigravity**, **Claude Code**, **OpenAI Codex CLI**, **Curs
 
 ---
 
-## Why `autopilot`?
+## Why `thumbtab`?
 
 Most AI coding sessions waste tokens and accuracy in the same 3 ways:
 1. **Context bloat** — reading whole files, raw PDFs, uncompressed screenshots, and 500-line test logs.
 2. **Guess-and-patch loops** — coding before clarifying, guessing outdated APIs, or skipping verification.
 3. **Heavyweight overhead** — giant system prompts loaded on every single turn.
 
-`autopilot` fixes all three with **35 small, plain-English `SKILL.md` playbooks** (~352 tokens avg/skill) that enforce hard gates (Iron Laws, Red Flags, compact anti-rationalization tables, and `✅/❌` examples) while loading only when needed via progressive disclosure — plus **7 zero-dependency Python helpers** that actually compress inputs before they reach the model.
+`thumbtab` fixes all three with **35 small, plain-English `SKILL.md` playbooks** (~352 tokens avg/skill) that enforce hard gates (Iron Laws, Red Flags, compact anti-rationalization tables, and `✅/❌` examples) while loading only when needed via progressive disclosure — plus **7 zero-dependency Python helpers** that actually compress inputs before they reach the model.
 
-## How a Task Runs on `autopilot`
+## How a Task Runs on `thumbtab`
 
 ```mermaid
 flowchart LR
@@ -36,19 +36,19 @@ flowchart LR
 
 #### Claude Code
 ```bash
-/plugin marketplace add shtompa/autopilot
-/plugin install autopilot@autopilot-marketplace
+/plugin marketplace add shtompa/thumbtab
+/plugin install thumbtab@thumbtab-marketplace
 ```
-*(Or test locally: `claude --plugin-dir ./autopilot`)*
+*(Or test locally: `claude --plugin-dir ./thumbtab`)*
 
 #### Google Antigravity
 ```bash
-git clone https://github.com/shtompa/autopilot.git ~/.gemini/config/plugins/autopilot
+git clone https://github.com/shtompa/thumbtab.git ~/.gemini/config/plugins/thumbtab
 ```
-*(Then enable **Autopilot** in Customizations / Plugins — restart Antigravity if the new directory isn't cached yet.)*
+*(Then enable **ThumbTab** in Customizations / Plugins — restart Antigravity if the new directory isn't cached yet.)*
 
 #### Cursor
-Includes `.cursor-plugin/plugin.json` at the repo root, or install skills directly via `npx skills add shtompa/autopilot -a cursor` or `./install.sh --tool cursor`.
+Includes `.cursor-plugin/plugin.json` at the repo root, or install skills directly via `npx skills add shtompa/thumbtab -a cursor` or `./install.sh --tool cursor`.
 
 #### More Native Plugin Manifests Included
 This repo ships ready-to-load manifests for:
@@ -58,26 +58,26 @@ This repo ships ready-to-load manifests for:
 
 ```bash
 # Install all 35 skills
-npx skills add shtompa/autopilot
+npx skills add shtompa/thumbtab
 
 # Target a specific agent
-npx skills add shtompa/autopilot -a antigravity
-npx skills add shtompa/autopilot -a claude-code
-npx skills add shtompa/autopilot -a codex
-npx skills add shtompa/autopilot -a cursor
+npx skills add shtompa/thumbtab -a antigravity
+npx skills add shtompa/thumbtab -a claude-code
+npx skills add shtompa/thumbtab -a codex
+npx skills add shtompa/thumbtab -a cursor
 
 # Install globally
-npx skills add shtompa/autopilot -a claude-code -g
+npx skills add shtompa/thumbtab -a claude-code -g
 
 # Install a single skill
-npx skills add shtompa/autopilot --skill using-best-skill
+npx skills add shtompa/thumbtab --skill using-best-skill
 ```
 
 ### Option 3: Bundled Installer (Zero Dependencies)
 
 ```bash
-git clone https://github.com/shtompa/autopilot.git
-cd autopilot
+git clone https://github.com/shtompa/thumbtab.git
+cd thumbtab
 
 # macOS / Linux
 ./install.sh --tool all --scope global
