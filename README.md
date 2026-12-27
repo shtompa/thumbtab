@@ -79,21 +79,27 @@ npx skills add shtompa/autopilot --skill using-best-skill
 git clone https://github.com/shtompa/autopilot.git
 cd autopilot
 
-# Install globally for one or more tools
-./install.sh --tool antigravity --scope global
-./install.sh --tool claude --scope global
-./install.sh --tool codex --scope global
-./install.sh --tool cursor --scope global
-
-# Install into a project directory
+# macOS / Linux
+./install.sh --tool all --scope global
 ./install.sh --tool antigravity --scope project --target /path/to/your/project
-
-# Install specific skills only
 ./install.sh --tool claude --skills "using-best-skill,file-to-markdown,shorten-command-output"
-
-# Preview without copying
 ./install.sh --tool all --scope global --dry-run
 ```
+
+```powershell
+# Windows (PowerShell)
+.\install.ps1 -Tool all -Scope global
+.\install.ps1 -Tool antigravity -Scope project -Target C:\path\to\your\project
+.\install.ps1 -Tool claude -Skills "using-best-skill,file-to-markdown" -DryRun
+```
+
+## Auto-Activation & Bundled Sub-Agents
+
+- **Always-on router:** `rules/using-best-skill.md` (Antigravity native rule) + `hooks/session-start` / `hooks/hooks.json` (`SessionStart` hook for Claude Code / Cursor / Codex) + `GEMINI.md` (Gemini CLI). Includes a `<SUBAGENT-STOP>` guard so scoped sub-agents skip re-routing, and is byte-synced with `skills/using-best-skill/SKILL.md` in CI.
+- **3 read-only sub-agents (`agents/`):**
+  - [`repo-scout`](agents/repo-scout.md) — locates exact files, symbols, and callers in ≤ 10 lines with `file:line`.
+  - [`diff-reviewer`](agents/diff-reviewer.md) — reviews `git diff` for bugs, security risks, and scope creep by severity.
+  - [`log-triager`](agents/log-triager.md) — clusters huge logs via `triage_logs.py` and returns the top root cause in ≤ 12 lines.
 
 ## Recommended Starter Stacks
 
@@ -166,12 +172,13 @@ Run the validator anytime:
 
 ```bash
 python3 scripts/validate-skills.py --strict
+python3 -m unittest discover -s tests -v
 python3 skills/skill-auditor/scripts/audit_skills.py skills
 ```
 
 ## Contributing
 
-New skills should stay lean (≤ 120 lines), use plain-English kebab-case names, include clear trigger phrases in YAML frontmatter, and pass `python3 scripts/validate-skills.py`.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). New skills must stay lean, use plain-English kebab-case names, include clear trigger phrases, Iron Law, Red Flags, and a `✅/❌` example, and pass both checks above.
 
 ## License
 

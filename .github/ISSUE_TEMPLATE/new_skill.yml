@@ -1,0 +1,23 @@
+name: New Skill Proposal
+description: Propose a new lean, plain-English skill for autopilot.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Proposed skill name (plain-English kebab-case)
+      placeholder: e.g. check-env-vars
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What token waste or mistake does it prevent?
+    validations:
+      required: true
+  - type: textarea
+    id: iron_law
+    attributes:
+      label: Draft Iron Law (1 unbreakable rule)
+    validations:
+      required: true

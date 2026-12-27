@@ -15,6 +15,8 @@ jobs:
           python-version: "3.11"
       - name: Validate all SKILL.md files and Python helpers
         run: python3 scripts/validate-skills.py --strict
+      - name: Run helper, routing, rule-sync, hook, and installer tests
+        run: python3 -m unittest discover -s tests -v
       - name: Validate all plugin JSON manifests
         run: |
           python3 - <<'PY'
@@ -24,6 +26,7 @@ jobs:
           files = [
               "plugin.json",
               "gemini-extension.json",
+              "hooks/hooks.json",
               ".agents/plugins/marketplace.json",
               ".antigravity-plugin/plugin.json",
               ".claude-plugin/plugin.json",
@@ -37,6 +40,7 @@ jobs:
           ]
           for f in files:
               data = json.loads(Path(f).read_text(encoding="utf-8"))
-              assert "name" in data, f"Missing name in {f}"
-              print(f"OK: {f} ({data['name']})")
+              if f != "hooks/hooks.json":
+                  assert "name" in data, f"Missing name in {f}"
+              print(f"OK: {f}")
           PY

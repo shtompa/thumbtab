@@ -1,0 +1,18 @@
+[
+  {"query": "convert pdf docx to markdown", "expect": "file-to-markdown"},
+  {"query": "screenshot image to markdown ocr", "expect": "image-to-markdown"},
+  {"query": "map this repo symbol overview", "expect": "repo-mapper"},
+  {"query": "shorten noisy command output tests", "expect": "shorten-command-output"},
+  {"query": "debug failing stack trace crash", "expect": "root-cause-debugger"},
+  {"query": "write tests first tdd red green", "expect": "tests-first"},
+  {"query": "security review git diff owasp", "expect": "security-diff-review"},
+  {"query": "triage huge error log stack trace", "expect": "error-log-triager"},
+  {"query": "database migration alter table drop column", "expect": "db-migration-guard"},
+  {"query": "flaky test passes locally fails randomly", "expect": "flaky-test-hunter"},
+  {"query": "git worktree parallel branch folder", "expect": "parallel-git-folder"},
+  {"query": "upgrade package bump dependency changelog", "expect": "safe-package-upgrade"},
+  {"query": "github actions ci failed pipeline", "expect": "fix-ci-errors"},
+  {"query": "accessibility aria screen reader", "expect": "accessibility-check"},
+  {"query": "handoff summarize session new chat", "expect": "session-handoff"},
+  {"query": "blender rigging animation", "expect": "NO_LOCAL_MATCH"}
+]

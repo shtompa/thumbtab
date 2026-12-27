@@ -8,7 +8,7 @@
     {
       "name": "autopilot",
       "description": "35 lean, plain-English AI agent skills for saving tokens, converting files/images to Markdown, and shipping cleaner code.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "source": {
         "source": "local",
         "path": "./"
