@@ -1,0 +1,30 @@
+{
+  "name": "autopilot-marketplace",
+  "owner": {
+    "name": "shtompa",
+    "url": "https://github.com/shtompa"
+  },
+  "metadata": {
+    "description": "Plain-English AI agent skills for saving tokens, converting files/images to Markdown, and shipping cleaner code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "autopilot",
+      "description": "35 lean, plain-English AI agent skills with 7 zero-dependency Python helpers for token savings, file/image-to-Markdown, debugging, testing, and code review.",
+      "version": "1.0.0",
+      "author": {
+        "name": "shtompa"
+      },
+      "source": "./",
+      "category": "productivity",
+      "keywords": [
+        "agent-skills",
+        "token-optimization",
+        "context-engineering",
+        "markdown",
+        "developer-tools"
+      ]
+    }
+  ]
+}

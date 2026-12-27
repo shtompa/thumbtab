@@ -32,7 +32,25 @@ flowchart LR
 
 ## Quick Install
 
-### Option 1: `npx skills` (Recommended)
+### Option 1: Native Plugins (One-Step Bundle)
+
+#### Claude Code
+```bash
+/plugin marketplace add shtompa/autopilot
+/plugin install autopilot@autopilot-marketplace
+```
+*(Or test locally: `claude --plugin-dir ./autopilot`)*
+
+#### Google Antigravity
+```bash
+git clone https://github.com/shtompa/autopilot.git ~/.gemini/config/plugins/autopilot
+```
+*(Then enable **Autopilot** in Customizations / Plugins — restart Antigravity if the new directory isn't cached yet.)*
+
+#### Cursor
+Includes `.cursor-plugin/plugin.json` at the repo root, or install skills directly via `npx skills add shtompa/autopilot -a cursor` or `./install.sh --tool cursor`.
+
+### Option 2: `npx skills` (Any Agent)
 
 ```bash
 # Install all 35 skills
@@ -51,7 +69,7 @@ npx skills add shtompa/autopilot -a claude-code -g
 npx skills add shtompa/autopilot --skill using-best-skill
 ```
 
-### Option 2: Bundled Installer (Zero Dependencies)
+### Option 3: Bundled Installer (Zero Dependencies)
 
 ```bash
 git clone https://github.com/shtompa/autopilot.git

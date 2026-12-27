@@ -1,0 +1,11 @@
+{
+  "name": "autopilot",
+  "displayName": "Autopilot",
+  "description": "35 lean, plain-English AI agent skills for spending fewer tokens, fighting context rot, converting files/images to Markdown, and shipping cleaner code across Antigravity, Claude Code, Cursor, and Codex.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Find the best skill for this task using using-best-skill",
+    "Convert this PDF or screenshot into clean Markdown to save tokens",
+    "Map this repo and plan a low-token fix before editing code"
+  ]
+}
