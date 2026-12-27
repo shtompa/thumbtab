@@ -1,0 +1,42 @@
+name: Validate Skills & Plugin Manifests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate all SKILL.md files and Python helpers
+        run: python3 scripts/validate-skills.py
+      - name: Validate all plugin JSON manifests
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          files = [
+              "plugin.json",
+              "gemini-extension.json",
+              ".agents/plugins/marketplace.json",
+              ".antigravity-plugin/plugin.json",
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              ".codex-plugin/plugin.json",
+              ".cursor-plugin/plugin.json",
+              ".devin-plugin/plugin.json",
+              ".hermes-plugin/plugin.json",
+              ".kimi-plugin/plugin.json",
+              ".muse-plugin/plugin.json",
+          ]
+          for f in files:
+              data = json.loads(Path(f).read_text(encoding="utf-8"))
+              assert "name" in data, f"Missing name in {f}"
+              print(f"OK: {f} ({data['name']})")
+          PY

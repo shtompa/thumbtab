@@ -1,0 +1,9 @@
+{
+  "name": "autopilot",
+  "version": "1.0.1",
+  "description": "35 lean, plain-English AI agent skills for spending fewer tokens, fighting context rot, converting files/images to Markdown, and shipping cleaner code.",
+  "author": "shtompa",
+  "repository": "https://github.com/shtompa/autopilot",
+  "license": "MIT",
+  "skills": "./skills/"
+}

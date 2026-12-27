@@ -50,6 +50,10 @@ git clone https://github.com/shtompa/autopilot.git ~/.gemini/config/plugins/auto
 #### Cursor
 Includes `.cursor-plugin/plugin.json` at the repo root, or install skills directly via `npx skills add shtompa/autopilot -a cursor` or `./install.sh --tool cursor`.
 
+#### More Native Plugin Manifests Included
+This repo ships ready-to-load manifests for:
+`.agents/plugins/`, `.antigravity-plugin/`, `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.devin-plugin/`, `.hermes-plugin/`, `.kimi-plugin/`, `.muse-plugin/`, `plugin.json`, and `gemini-extension.json` — all pointing to the same `skills/` directory with zero duplication, plus CI validation in `.github/workflows/validate.yml`.
+
 ### Option 2: `npx skills` (Any Agent)
 
 ```bash
