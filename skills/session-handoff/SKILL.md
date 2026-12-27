@@ -5,16 +5,14 @@ description: Use when a chat is getting long, context is degrading, switching to
 
 # Session Handoff
 
-Compress hours of chat history into a dense, lossless `HANDOFF.md` so the next session starts clean at 5% of the tokens.
+> **Iron Law:** `ONLY VERIFIED FACTS IN ≤ 40 LINES — ZERO CHATTER OR DEAD ENDS.`
 
 ## Protocol
 
-Write `HANDOFF.md` (or return it inline if requested) using **only verified facts** from the current session. Omit dead ends and chatter.
-
-## Required Template
+Write `HANDOFF.md` (or output inline) with this exact compact template:
 
 ```markdown
-# Handoff: <Short Task Title>
+# Handoff: <Short Title>
 
 ## Goal
 <1–2 sentences on what "done" looks like>
@@ -24,15 +22,21 @@ Write `HANDOFF.md` (or return it inline if requested) using **only verified fact
 
 ## Current State
 - Branch / commit: <value>
-- Passing / failing checks: <exact command + short result>
-- Key files touched: <comma-separated paths>
+- Checks: <exact command + short result>
+- Key files: <comma-separated paths>
 
 ## Open Issues / Blockers
 - <concise item or "None">
 
 ## Next Step
-1. <Exact first action for the next session>
+1. <Exact first action>
 2. <Exact command to run next>
 ```
 
-Keep the entire handoff under **40 lines**.
+## Red Flags — STOP
+- Listing abandoned guesses, tool chatter, or unverified claims as "Completed."
+- Exceeding 40 lines when a pointer to a file suffices.
+
+## Example
+- ✅ `Checks: pytest tests/auth.py -> exit 0 (8 passed). Next: wire middleware in app.py:34.`
+- ❌ Paste 3 pages of narrative summarizing every message sent so far.

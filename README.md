@@ -17,7 +17,7 @@ Most AI coding sessions waste tokens and accuracy in the same 3 ways:
 2. **Guess-and-patch loops** — coding before clarifying, guessing outdated APIs, or skipping verification.
 3. **Heavyweight overhead** — giant system prompts loaded on every single turn.
 
-`autopilot` fixes all three with **35 small, plain-English `SKILL.md` playbooks** (~286 tokens avg/skill) that load only when needed via progressive disclosure — plus **7 zero-dependency Python helpers** that actually compress inputs before they reach the model.
+`autopilot` fixes all three with **35 small, plain-English `SKILL.md` playbooks** (~352 tokens avg/skill) that enforce hard gates (Iron Laws, Red Flags, compact anti-rationalization tables, and `✅/❌` examples) while loading only when needed via progressive disclosure — plus **7 zero-dependency Python helpers** that actually compress inputs before they reach the model.
 
 ## How a Task Runs on `autopilot`
 
@@ -105,7 +105,7 @@ Don't know where to start? Install one small combo first:
 
 ## Skill Catalog, Token Savings & Performance Impact (35)
 
-> **Note:** Exact token savings depend on repo size, file type, and task. Figures marked **measured** come from local smoke tests on this repo; ranges are typical estimates for everyday coding sessions. All 35 `SKILL.md` files combined weigh only ~10k tokens (~286 avg/skill) and load on demand via progressive disclosure.
+> **Note:** Exact token savings depend on repo size, file type, and task. Figures marked **measured** come from local smoke tests on this repo; ranges are typical estimates for everyday coding sessions. All 35 `SKILL.md` files combined weigh only ~12.3k tokens (~352 avg/skill) and load on demand via progressive disclosure.
 
 ### Meta & Discovery (1)
 | Skill | Feature | Est. Token Savings | Performance Improvement |
@@ -165,7 +165,7 @@ All 7 bundled helper scripts are **pure Python 3 stdlib** — no hidden network 
 Run the validator anytime:
 
 ```bash
-python3 scripts/validate-skills.py
+python3 scripts/validate-skills.py --strict
 python3 skills/skill-auditor/scripts/audit_skills.py skills
 ```
 

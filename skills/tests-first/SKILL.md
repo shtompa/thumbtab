@@ -5,17 +5,32 @@ description: Use when implementing new features, bug fixes, or logic changes wit
 
 # Tests First
 
-Never write happy-path-only tests after the fact. Drive behavior with a failing test first.
+> **Iron Law:** `NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST.`
+
+Exceptions only when the user agrees (throwaway prototypes, generated files, pure config).
 
 ## Protocol
 
-1. **Red:** Write the smallest test expressing the required behavior (including 1 key edge case or failure mode).
-2. **Verify failure:** Run the test and confirm it fails **for the right reason** (not a syntax or import typo).
-3. **Green:** Write the minimal implementation code needed to pass the test.
-4. **Verify pass:** Re-run the targeted test and confirm it exits `0`.
-5. **Refactor:** Clean up duplication only while tests stay green, then run the broader relevant suite once.
+1. **Red:** Write one minimal test for the required behavior (including 1 key edge case or failure mode).
+2. **Verify Red:** Run it and confirm it fails **for the right reason** (missing behavior — not a syntax or import typo).
+3. **Green:** Write the smallest implementation needed to pass that test.
+4. **Verify Green:** Re-run the test and confirm `exit 0`.
+5. **Refactor:** Remove duplication only while green, then run the broader relevant suite once.
 
-## Rules
+Wrote production code before the test? Delete it and start from the test — do not keep it "as reference."
 
-- Test observable behavior and contracts, not private implementation details.
-- Never delete or weaken an existing assertion just to make a run pass.
+## Common Excuses
+| Excuse | Reality |
+| :--- | :--- |
+| "I'll write tests right after" | Tests written after always pass and rarely catch wrong behavior. |
+| "Too simple to test first" | Simple tests take 20 seconds and prevent dumb regressions. |
+| "Just mock everything" | Heavy mocks test your mock, not the real contract. |
+
+## Red Flags — STOP
+- Opening a production file before a test exists and fails.
+- Weakening or deleting an assertion to turn red to green.
+- Skipping the Red run because "I know it fails."
+
+## Example
+- ✅ Test asserts `retry(fn, 3)` calls real `fn` 3 times and returns value → fails → implement → passes.
+- ❌ Mock `retry` with `jest.fn()`, assert it was called once, declare coverage done.

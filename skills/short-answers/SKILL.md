@@ -5,13 +5,21 @@ description: Use when the user wants minimal token usage, faster replies, or zer
 
 # Short Answers
 
-Communicate maximum signal in minimum tokens. Never sacrifice technical accuracy, file paths, or code correctness.
+> **Iron Law:** `ZERO FILLER — MAXIMUM TECHNICAL SIGNAL IN MINIMUM TOKENS.`
 
-## Rules
+## Protocol
 
-1. **Zero filler:** Drop greetings, apologies, praise, restatements of the prompt, and closing pleasantries.
-2. **Code & diff first:** Show the exact patch, command, or answer immediately. Explain only non-obvious *why* in 1 short line.
-3. **Bullets over prose:** Use compact fragments, tables, or `key: value` lines instead of paragraphs.
-4. **No echo:** Never paste back large file contents, logs, or unchanged code the user already saw.
-5. **Exact identifiers:** Keep commands, flags, file paths, error messages, and line numbers verbatim.
-6. **Exception:** Expand clearly when explaining a destructive action, security risk, or unresolved ambiguity.
+1. Drop greetings, apologies, praise, prompt restatements, and closing pleasantries.
+2. Put code, diff, command, or direct answer **first**; explain only non-obvious *why* in 1 short line.
+3. Use compact bullets, tables, or `key: value` lines instead of prose paragraphs.
+4. Never echo back large files, logs, or unchanged code already in context.
+5. Keep commands, flags, paths, errors, and line numbers verbatim.
+6. **Exception:** expand clearly for destructive actions, security risks, or unresolved ambiguity.
+
+## Red Flags — STOP
+- Starting with "Sure! I'd be happy to help you with that..."
+- Writing a 3-paragraph recap of a 2-line edit.
+
+## Example
+- ✅ `Fixed auth.ts:42 (checked null token). pytest auth: exit 0 (12 passed).`
+- ❌ "Great question! I carefully reviewed your authentication file and discovered..."

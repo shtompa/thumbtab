@@ -5,17 +5,33 @@ description: Use when diagnosing bugs, crashes, test failures, or unexpected beh
 
 # Root-Cause Debugger
 
-Fix causes, not symptoms. Never guess-and-patch.
+> **Iron Law:** `NO FIXES WITHOUT ROOT-CAUSE INVESTIGATION FIRST.`
+
+Never skip diagnosis — even when the bug looks obvious or urgent.
 
 ## Protocol
 
 1. **Reproduce:** Run the smallest command or test that triggers the exact failure.
-2. **Isolate:** Read the stack trace bottom-up and narrow to the smallest failing function/input.
-3. **Hypothesize:** Write down 1–2 concrete hypotheses grounded in observed code/state (no guessing).
-4. **Test the hypothesis:** Add a targeted assertion, log, or one-line check to confirm or falsify it.
-5. **Minimal fix:** Apply the smallest edit that eliminates the root cause.
-6. **Verify:** Re-run the repro + relevant regression tests. Remove any temporary debug logs.
+2. **Isolate:** Read the full stack trace bottom-up and check `git diff` for recent changes. For multi-layer flows (UI → API → DB), inspect data entering and leaving each boundary.
+3. **Hypothesize:** State 1–2 concrete causes grounded in observed code/state.
+4. **Confirm:** Add a targeted assertion, log, or one-line check to prove one hypothesis before editing.
+5. **Minimal fix:** Apply the smallest edit that removes the root cause.
+6. **Verify:** Re-run the repro + relevant regression tests; remove any temporary debug logs.
 
-## Guardrail
+If **2 consecutive fix attempts fail**, stop patching, revert speculative edits, and re-check assumptions from scratch.
 
-If 2 consecutive fix attempts fail, **stop patching**, revert speculative edits, and re-read the assumptions from scratch.
+## Common Excuses
+| Excuse | Reality |
+| :--- | :--- |
+| "It's obviously just a null check" | Silencing symptoms hides the real bug source. |
+| "I'm in a hurry, try this quick patch" | Guessing guarantees rework and takes longer. |
+| "Fix #2 almost worked — try #3" | Two failures mean your mental model is wrong. |
+
+## Red Flags — STOP
+- Editing source files before reproducing the failure.
+- Chaining 2+ speculative edits in one pass.
+- Saying "this should fix it" without proving the failing boundary.
+
+## Example
+- ✅ Check `req.body` vs parser output → find mismatched key → fix producer → repro passes.
+- ❌ Add `obj?.user?.id || ""` to silence a `TypeError` without checking why `user` is missing.

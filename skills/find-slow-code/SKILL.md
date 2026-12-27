@@ -5,19 +5,24 @@ description: Use when investigating slow endpoints, slow builds, large bundles, 
 
 # Find Slow Code
 
-Measure first, optimize the #1 bottleneck, measure again. Never optimize blindly.
+> **Iron Law:** `MEASURE FIRST, FIX THE #1 BOTTLENECK, MEASURE AGAIN — NO BLIND OPTIMIZATIONS.`
 
 ## Protocol
 
-1. **Baseline:** Capture one reproducible metric (response time, query count, bundle KB, render count, CPU/memory).
+1. **Baseline:** Capture one reproducible metric (latency, query count, bundle KB, render count, memory).
 2. **Profile top suspects:**
-   - **Backend/DB:** N+1 queries, missing indexes, unbounded fetches, serialized awaits that could be parallel.
-   - **Frontend:** Oversized client bundles, unoptimized images/fonts, unnecessary re-renders, blocking scripts.
+   - **Backend/DB:** N+1 queries, missing indexes, unbounded fetches, serialized awaits.
+   - **Frontend:** Oversized bundles, unoptimized assets, wasted re-renders, blocking scripts.
    - **Runtime/Build:** Repeated work inside tight loops, uncached expensive calls.
-3. **Fix one bottleneck:** Make the highest-impact change with the smallest blast radius.
-4. **Re-measure:** Re-run the exact baseline check and confirm the improvement is real.
-5. **Guardrail:** Revert any "optimization" that adds complexity without a measurable win.
+3. **Fix one bottleneck:** Smallest blast radius, highest measured payoff.
+4. **Re-measure:** Re-run the exact baseline check.
+5. **Revert** any "optimization" that adds complexity with no measurable win.
 
-## Output Format
+## Red Flags — STOP
+- Adding caching or memoization before measuring where time is spent.
+- Claiming `"much faster"` without before/after numbers.
 
-`Metric | Before | After | Delta` + 1-line summary of the root bottleneck fixed.
+## Output Format & Example
+`Metric | Before | After | Delta` + 1-line root bottleneck fixed.
+- ✅ `GET /orders | 840ms (42 SQL) | 62ms (2 SQL) | -93%` (joined line items).
+- ❌ Wrapped 5 random functions in `useMemo` with no render profile.

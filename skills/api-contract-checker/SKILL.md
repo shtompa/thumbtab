@@ -5,17 +5,25 @@ description: Use when adding, modifying, or debugging API routes, schemas, or fr
 
 # API Contract Checker
 
-Compare both sides of the wire side-by-side instead of assuming they match.
+> **Iron Law:** `DIFF BOTH SIDES OF THE WIRE SIDE-BY-SIDE — NEVER ASSUME THEY MATCH.`
 
 ## Protocol
 
-1. Locate the backend route/handler and its request/response schema (OpenAPI, Zod, Pydantic, Go struct, etc.).
-2. Locate every frontend/client caller hitting that endpoint.
-3. Diff these 6 items explicitly:
-   - HTTP method & exact path (including prefix/trailing slash)
-   - Path/query params & names
-   - Request body keys, casing (`camelCase` vs `snake_case`), and optional/required flags
+1. Open the backend route/handler and schema (OpenAPI, Zod, Pydantic, Go struct, etc.).
+2. Open every frontend/client caller hitting that endpoint.
+3. Compare these 6 items explicitly:
+   - HTTP method & exact path (prefix, trailing slash)
+   - Path/query parameter names
+   - Body keys, casing (`camelCase` vs `snake_case`), required/optional flags
    - Response shape & status codes (including error payloads)
-   - Auth headers / cookies / CORS requirements
+   - Auth headers / cookies / CORS
    - Nullability and date/number serialization
-4. Report mismatches as a compact table: `Field | Backend | Frontend | Fix`.
+4. Report mismatches as: `Field | Backend | Frontend | Fix`.
+
+## Red Flags — STOP
+- Changing a response key without checking all client callers.
+- Guessing field casing from memory instead of reading the schema.
+
+## Example
+- ✅ `user_id | required int | sends userId (str) | align to user_id int`.
+- ❌ Assume the 422 is a CORS bug without comparing request vs schema keys.

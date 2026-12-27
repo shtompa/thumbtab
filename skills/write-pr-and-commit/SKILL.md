@@ -5,15 +5,23 @@ description: Use when drafting commit messages, PR titles, PR descriptions, or r
 
 # Write PR and Commit
 
-Generate crisp, factual commit messages and PR descriptions straight from `git diff` — never invent changes.
+> **Iron Law:** `GROUND EVERY WORD IN GIT DIFF — NEVER INVENT CHANGES OR UNRUN CHECKS.`
 
 ## Protocol
 
-1. Inspect `git status --short` and `git diff --stat` (plus `git diff --cached` or `git diff main...HEAD` as appropriate).
-2. Read only the changed hunks needed to understand *why* the change exists.
-3. Produce:
-   - **Title:** Conventional Commit style (`feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `test:`), ≤ 72 chars.
-   - **Summary:** 2–4 bullets covering what changed and why.
-   - **Risk / Impact:** Note breaking changes, migrations, or env vars (or "None").
-   - **Verification:** Exact commands run and their real results (if not run, say "Not run").
-4. Exclude formatting noise and keep the PR body scannable in under 20 seconds.
+1. Run `git status --short` and `git diff --stat` (plus `--cached` or `main...HEAD` as needed).
+2. Read only the changed hunks needed to capture *why* the change exists.
+3. Write:
+   - **Title:** Conventional Commit (`feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `test:`), ≤ 72 chars.
+   - **Summary:** 2–4 crisp bullets (what changed + why).
+   - **Risk / Impact:** breaking changes, migrations, env vars (or `None`).
+   - **Verification:** exact commands + real results (or `Not run`).
+4. Skip formatting noise; keep the PR scannable in under 20 seconds.
+
+## Red Flags — STOP
+- Claiming `"All tests pass"` when no test command ran in this session.
+- Writing a vague title like `"update files"` or `"misc fixes"`.
+
+## Example
+- ✅ `fix(image): prevent sips from upscaling small images` + exact test output (`70B -> 70B`).
+- ❌ `improve image script performance and reliability` with invented metrics.

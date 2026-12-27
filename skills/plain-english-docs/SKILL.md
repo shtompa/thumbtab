@@ -5,12 +5,20 @@ description: Use when writing or editing READMEs, guides, changelogs, docstrings
 
 # Plain-English Docs
 
-Clear docs save readers time and prevent setup mistakes. Cut fluff; verify every command.
+> **Iron Law:** `CUT BUZZWORDS AND VERIFY EVERY COMMAND AGAINST THE REAL REPO.`
 
-## Rules
+## Protocol
 
-1. **Cut AI filler:** Delete buzzwords ("seamless", "leverage", "robust", "cutting-edge", "empower", "effortlessly", "comprehensive solution").
-2. **Lead with the action:** Show what it does and the exact quickstart command in the first 10 lines.
-3. **Short sentences, active voice:** Say "Run `npm test`" instead of "It is recommended that users execute the test suite."
-4. **Verify every snippet:** Cross-check flags, file paths, env var names, and code examples against the actual repo.
-5. **Remove repetition:** Say each fact once in the right place (prerequisites → install → example → troubleshooting).
+1. Delete AI filler: `"seamless"`, `"leverage"`, `"robust"`, `"cutting-edge"`, `"empower"`, `"effortlessly"`, `"comprehensive solution"`.
+2. Lead with the action — show what it does and the exact quickstart command in the first 10 lines.
+3. Use short sentences and active voice (`"Run npm test"`, not `"Users are encouraged to execute the test suite"`).
+4. Cross-check every flag, file path, env var, and snippet against the actual codebase.
+5. Say each fact once: prerequisites → install → example → troubleshooting.
+
+## Red Flags — STOP
+- Documenting a CLI flag or script path without verifying it exists.
+- Writing three sentences of hype before telling the reader how to install.
+
+## Example
+- ✅ `Run python3 -m pytest to execute the test suite.`
+- ❌ `Effortlessly leverage our robust, comprehensive validation suite to empower quality.`

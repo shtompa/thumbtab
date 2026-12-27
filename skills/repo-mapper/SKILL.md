@@ -5,19 +5,23 @@ description: Use when starting work in an unfamiliar or large repository to unde
 
 # Repo Mapper
 
-Build a compact structural map of files and top-level symbols before opening full files.
+> **Iron Law:** `MAP SYMBOLS FIRST — NEVER READ WHOLE FILES JUST TO FIND WHERE CODE LIVES.`
 
 ## Protocol
 
-1. Run the bundled mapper inside **this skill's directory** (`<skill-dir>`):
+1. Run the mapper inside **this skill's directory** (`<skill-dir>`):
    ```bash
    python3 <skill-dir>/scripts/repo_map.py [path] --max-files 80
    ```
-   Use `--ext .py,.ts,.tsx,.js,.go,.rs` to filter languages if the repo is large.
-2. Scan the output to identify the **exact 1–3 files** relevant to the task.
-3. Open only the targeted line ranges in those files (pair with `read-only-needed-lines`).
-4. Skip reading generated directories (`node_modules`, `dist`, `build`, `.next`, `vendor`, `.git`) — the script already ignores them.
+   Filter languages with `--ext .py,.ts,.tsx,.js,.go,.rs` on large monorepos.
+2. Pick the exact **1–3 files** tied to the task.
+3. Open only targeted line ranges in those files (pair with `read-only-needed-lines`).
+4. Summarize the subsystem in 5–10 lines: entry point, core modules, data flow, edit target.
 
-## Output Guideline
+## Red Flags — STOP
+- Reading 5+ source files end-to-end just to discover file names.
+- Scanning `node_modules`, `dist`, `build`, or `.next` (already ignored by the script).
 
-Summarize the relevant subsystem in 5–10 lines: entry point, core modules, data flow, and where to make the edit.
+## Example
+- ✅ `repo_map.py src --ext .ts` → spots `auth/verify.ts: verifyToken` → reads lines 20–65 only.
+- ❌ Open 8 full files hunting for where tokens are verified.

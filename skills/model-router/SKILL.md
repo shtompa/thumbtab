@@ -5,19 +5,26 @@ description: Use when planning multi-step work or delegating subtasks across mod
 
 # Model Router
 
-Match model strength to task difficulty instead of burning top-tier reasoning tokens on mechanical work.
+> **Iron Law:** `MATCH MODEL TIER TO TASK DIFFICULTY — VERIFY DELEGATED OUTPUT INDEPENDENTLY.`
 
 ## Routing Matrix
 
-| Task Type | Model Tier | Examples |
+| Task Type | Tier | Examples |
 | :--- | :--- | :--- |
-| Mechanical / high-volume | Small / fast | File search, log scanning, boilerplate, formatting, doc summaries |
-| Standard coding | Mid-tier | Implementing clear specs, unit tests, single-module edits |
-| Hard reasoning | Top-tier | Architecture, subtle bugs, security audits, ambiguous refactors |
+| Mechanical / high-volume | Small / fast | Search, log scans, boilerplate, formatting, summaries |
+| Standard coding | Mid-tier | Clear specs, unit tests, single-module edits |
+| Hard reasoning | Top-tier | Architecture, subtle bugs, security, ambiguous refactors |
 
-## Rules
+## Protocol
 
 1. Keep planning, root-cause diagnosis, and final diff review on the strongest model.
-2. Offload broad read-only searches and repetitive edits to cheaper sub-agents with a crisp exit condition.
-3. Pass exact file paths, constraints, and expected output format so cheap models don't waste turns guessing.
-4. Verify delegated work with `verify-before-done` before accepting it.
+2. Offload broad read-only scans and repetitive edits with exact paths, rules, and output caps.
+3. Verify delegated work with `verify-before-done` before trusting it.
+
+## Red Flags — STOP
+- Burning top-tier tokens on bulk formatting or grep loops.
+- Letting a small model guess architecture without clear specs.
+
+## Example
+- ✅ Fast model scans 40 files for callers → main model designs the safe fix.
+- ❌ Top-tier model reads 40 raw logs inline just to count one error string.

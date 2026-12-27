@@ -5,21 +5,22 @@ description: Use when reviewing, optimizing, or trimming SKILL.md or AGENTS.md f
 
 # Skill Auditor
 
-Measure and compress agent instruction files so progressive disclosure stays fast and cheap.
+> **Iron Law:** `MEASURE TOKEN COST FIRST — CUT PROSE, KEEP GATES.`
 
 ## Protocol
 
-1. Run the bundled audit script inside **this skill's directory** (`<skill-dir>`) on the target skills folder:
+1. Run the auditor inside **this skill's directory** (`<skill-dir>`):
    ```bash
    python3 <skill-dir>/scripts/audit_skills.py [skills_dir]
    ```
-2. Flag any skill with:
-   - Missing/malformed YAML frontmatter (`name`, `description`)
-   - Vague `description` (doesn't say **when** to trigger)
-   - High line/token count (target ≤ 120 lines / ≤ 800 tokens for `SKILL.md`)
-   - Duplicate rules already covered by another skill or repo root instructions
-3. Recommend concrete cuts: move long reference tables into `references/`, move deterministic parsing into `scripts/`, and cut prose explanations.
+2. Flag: missing/bad YAML frontmatter, vague `description` (missing **when** to trigger), heavy files (`> 120 lines` / `> 800 tokens`), and rules duplicated across skills.
+3. Recommend concrete cuts: move long tables into `references/`, move deterministic logic into `scripts/`, drop fluffy prose — **keep** Iron Laws and Red Flags.
+4. Report total tokens before/after, top 3 heaviest files, and exact edits.
 
-## Output Format
+## Red Flags — STOP
+- Guessing which skills are "bloated" without running the token count.
+- Deleting safety gates just to shave 20 tokens.
 
-Report total estimated tokens before/after, the top 3 heaviest files, and exact compression edits.
+## Example
+- ✅ `Total: 14,200 -> 9,800 tokens; moved 180-line checklist to references/api.md.`
+- ❌ Rewrite a skill loosely without measuring before/after tokens.

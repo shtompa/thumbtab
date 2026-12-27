@@ -5,16 +5,24 @@ description: Use during long, multi-step tasks (4+ steps or multi-file refactors
 
 # Scratchpad Memory
 
-Don't rely on fading chat history for working state. Write a tiny state file on disk and keep it current.
+> **Iron Law:** `PERSIST STATE TO DISK ON 4+ STEP TASKS — DON'T TRUST FADING CHAT HISTORY.`
 
 ## Protocol
 
-1. At the start of a long task, create `NOTES.md` (or use the project's temp scratchpad — never commit it unless asked).
-2. Track only 4 compact sections (keep total ≤ 50 lines):
+1. Create a temporary `NOTES.md` (≤ 50 lines; never commit unless asked).
+2. Keep exactly 4 compact sections:
    - **Goal** (1 line)
-   - **Plan** (checkbox list of 3–8 steps)
-   - **Key Findings** (exact file:line facts, decisions, failed hypotheses)
+   - **Plan** (checkboxes, 3–8 steps)
+   - **Key Findings** (`file:line` facts, decisions, ruled-out hypotheses)
    - **Next Action** (1 concrete step)
-3. Update `NOTES.md` after each major step or discovery.
-4. When resuming or after compaction, read `NOTES.md` first instead of re-exploring the repo.
-5. Delete `NOTES.md` (or convert to `HANDOFF.md`) when the task finishes.
+3. Update `NOTES.md` after each milestone or discovery.
+4. After compaction or resuming, read `NOTES.md` first instead of re-exploring.
+5. Delete `NOTES.md` (or convert via `session-handoff`) when finished.
+
+## Red Flags — STOP
+- Re-running the same search because an earlier finding scrolled out of focus.
+- Letting `NOTES.md` balloon into a raw diary.
+
+## Example
+- ✅ Update `- [x] Mapped 3 callers (auth.ts:12, api.ts:44, test.ts:9)` after Step 2.
+- ❌ Keep 12 file paths only in chat memory across 25 tool calls.

@@ -5,15 +5,22 @@ description: Use before starting a large, multi-file, or open-ended task to esti
 
 # Plan Token Budget
 
-Prevent runaway context *before* reading a single file.
+> **Iron Law:** `SET A READ/STEP CAP BEFORE OPENING FILES ON ANY LARGE TASK.`
 
 ## Protocol
 
-1. **Define the exact finish line** in 1 sentence (what files/tests must change or pass).
-2. **Cap exploration upfront:**
-   - Small fix: ≤ 2 files read
-   - Feature/refactor: ≤ 6 files read (use `repo-mapper` first if unsure)
-   - Huge task: split into phases and finish Phase 1 cleanly, then use `session-handoff`.
-3. **List heavy files to skip** (lockfiles, builds, raw logs, generated assets).
-4. **Decide what to offload:** push broad searches to `subagent-delegator`, heavy docs to `file-to-markdown`, and noisy tests to `shorten-command-output`.
-5. **Re-check halfway:** If you've read more than 2× your budget without editing code, pause and narrow the search.
+1. State the exact finish line in 1 sentence (files/tests that must change or pass).
+2. Set a read budget upfront:
+   - Small fix: ≤ 2 files | Feature/refactor: ≤ 6 files (`repo-mapper` first)
+   - Huge task: split into phases; use `session-handoff` between phases.
+3. Explicitly list heavy files to skip (lockfiles, builds, logs, generated assets).
+4. Route heavy inputs: broad search → `subagent-delegator`, heavy docs → `file-to-markdown`, noisy tests → `shorten-command-output`.
+5. Pause and narrow scope if reads hit **2× your budget** without an edit.
+
+## Red Flags — STOP
+- Opening 10+ files in a row "just to look around."
+- Continuing a bloated session instead of handing off cleanly between phases.
+
+## Example
+- ✅ "Cap: 4 files (`auth.ts`, `session.ts`, `middleware.ts`, `auth.test.ts`); skip `dist/`."
+- ❌ Read the entire `src/` folder before deciding what the task needs.

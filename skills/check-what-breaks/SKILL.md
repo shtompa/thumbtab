@@ -5,18 +5,32 @@ description: Use before changing a shared function, type, API, database column, 
 
 # Check What Breaks
 
-Know every caller *before* you change a shared contract.
+> **Iron Law:** `NO SHARED-CONTRACT EDITS BEFORE MAPPING EVERY CALLER.`
 
 ## Protocol
 
-1. Search the codebase for the exact symbol, route, env var, or column name (including tests, configs, docs, and dynamic string references).
+1. Search the repo for the exact symbol, route, env var, or column name (including tests, configs, docs, and dynamic strings).
 2. Group hits into 4 buckets:
-   - **Direct callers** (same package/app)
-   - **External/cross-boundary callers** (frontend, mobile, cron jobs, webhooks, CLI scripts)
+   - **Direct callers** (same package/module)
+   - **Cross-boundary callers** (frontend, mobile, cron, webhooks, CLI)
    - **Tests & mocks**
    - **Config / migrations / docs**
-3. Assign risk level:
-   - **LOW:** Internal only, typed, covered by tests.
+3. Rate risk:
+   - **LOW:** Internal, typed, test-covered.
    - **MEDIUM:** Multiple modules or untyped callers.
    - **HIGH:** Public API, persisted data, auth, billing, or external clients.
-4. For `MEDIUM`/`HIGH`, list the exact compatibility step (optional field, deprecation window, or migration) before editing.
+4. For `MEDIUM`/`HIGH`, state the compatibility step (optional field, fallback, or phased migration) before editing.
+
+## Common Excuses
+| Excuse | Reality |
+| :--- | :--- |
+| "TypeScript will catch it all" | Types miss dynamic strings, JSON payloads, DB rows, and external clients. |
+| "Only one file imports this" | Search first — assumptions miss tests, scripts, and re-exports. |
+
+## Red Flags — STOP
+- Renaming/removing a field or export before running repo-wide search.
+- Changing a shared default value without listing consumers.
+
+## Example
+- ✅ `grep` finds 3 backend handlers, 1 frontend hook, and 2 fixtures → update contract safely with fallback.
+- ❌ Rename `userId` → `accountId` in one service and silently break the frontend and webhooks.

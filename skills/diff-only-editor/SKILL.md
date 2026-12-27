@@ -5,12 +5,26 @@ description: Use when fixing bugs or making targeted changes so the AI produces 
 
 # Diff-Only Editor
 
-Change only what the task requires. Smaller diffs are cheaper to generate, safer to ship, and faster to review.
+> **Iron Law:** `EVERY CHANGED LINE MUST DIRECTLY SERVE THE USER'S REQUEST.`
 
-## Rules
+## Protocol
 
-1. **No drive-by edits:** Do not rename variables, reformat untouched lines, rewrite comments, or reorganize imports outside the edit zone.
-2. **Match local style:** Follow the existing file's conventions even if you prefer a different pattern.
-3. **No speculative abstractions:** Do not extract helpers, add config flags, or introduce new dependencies for a one-off fix.
-4. **Stay scoped:** If you spot an unrelated bug, mention it in 1 line at the end — do **not** silently fix it.
-5. **Check the diff:** Run `git diff --stat` (or targeted `git diff`) before finishing to confirm every changed line serves the request.
+1. Locate the exact lines required for the change.
+2. Match the file's existing naming, formatting, and patterns — even if you prefer another style.
+3. Do not add helpers, config flags, or dependencies for a single-use fix.
+4. Note unrelated bugs in 1 line at the end — do **not** silently fix them.
+5. Inspect `git diff --stat` (or targeted `git diff`) before finishing to confirm zero noise.
+
+## Common Excuses
+| Excuse | Reality |
+| :--- | :--- |
+| "Let me clean up this nearby function too" | Unrequested edits inflate diffs, reviews, and regression risk. |
+| "I should run a formatter on the whole file" | Whole-file churn hides the real 3-line fix in review. |
+
+## Red Flags — STOP
+- Touching untouched lines, imports, or comments outside the edit zone.
+- Introducing a new abstraction for code used only once.
+
+## Example
+- ✅ 4-line bug fix inside `calcTax()` + 1-line note about an unrelated typo in `README.md`.
+- ❌ 180-line diff renaming variables, reformatting quotes, and adding a `TaxStrategy` class.

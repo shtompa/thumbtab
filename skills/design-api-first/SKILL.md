@@ -5,17 +5,24 @@ description: Use when designing a new API endpoint, RPC contract, webhook, or ba
 
 # Design API First
 
-Write the contract before the handler. Bad API shapes are expensive to undo once clients depend on them.
+> **Iron Law:** `LOCK THE REQUEST, RESPONSE, AND ERROR CONTRACT BEFORE WRITING HANDLER CODE.`
 
 ## Protocol
 
-Draft a compact spec before coding:
-
+Draft a compact spec and confirm before implementing:
 1. **Route & Method:** Clear resource noun + HTTP method (or RPC name).
-2. **Auth & Permissions:** Who can call it, what ownership check runs.
-3. **Request:** Path/query params, body fields, types, required vs optional, validation limits.
-4. **Success Response:** Exact status code (`200`/`201`/`204`), stable JSON shape, pagination cursor if list.
-5. **Error Responses:** Consistent payload (`code`, `message`, `details?`) for `400`, `401`, `403`, `404`, `409`, `429`.
-6. **Safety:** Idempotency key for retryable writes, rate limits, backward compatibility for existing clients.
+2. **Auth & Permissions:** Who can call it + ownership check.
+3. **Request:** Path/query params, body fields, types, required/optional, validation limits.
+4. **Success Response:** Exact status (`200`/`201`/`204`), stable JSON shape, pagination cursor if list.
+5. **Errors:** Consistent `{ code, message, details? }` payload for `400`, `401`, `403`, `404`, `409`, `429`.
+6. **Safety:** Idempotency key for retryable writes, rate limits, backward compatibility.
 
-Keep field casing consistent with the rest of the repo. Get approval on the shape before implementing.
+Match repo field casing (`camelCase` vs `snake_case`) consistently.
+
+## Red Flags — STOP
+- Writing database/handler code while inventing response keys on the fly.
+- Returning raw stack traces or inconsistent error strings across endpoints.
+
+## Example
+- ✅ Define `POST /orders` (`201`, `{ id, status }`, `409` duplicate key) → get OK → implement.
+- ❌ Build handler returning `{ ok: true, order_obj: ... }` while client expects `{ id }`.

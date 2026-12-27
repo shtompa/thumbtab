@@ -5,14 +5,22 @@ description: Use when a task requires heavy read-only exploration, wide codebase
 
 # Subagent Delegator
 
-Keep the main thread clean for decisions and edits. Push noisy raw reading into isolated sub-agents.
+> **Iron Law:** `KEEP RAW MULTI-FILE NOISE OUT OF THE MAIN THREAD.`
 
 ## Protocol
 
-1. Delegate when exploring 5+ files, scanning large logs, or running independent parallel checks.
-2. Give each sub-agent:
+1. Delegate when scanning 5+ files, digging through large logs, or running independent parallel checks.
+2. Give every sub-agent:
    - One crisp question or slice of work
    - Explicit read/write boundary (read-only unless assigned disjoint files)
-   - Strict return limit (e.g., "Return a ≤ 10-line summary with exact `file:line` references")
-3. Do **not** paste raw sub-agent transcripts back into user replies — synthesize only the verified facts.
-4. For small, targeted lookups (1–2 files), handle directly instead of spawning a sub-agent.
+   - Strict return cap (e.g., `≤ 10-line summary with exact file:line refs`)
+3. Synthesize verified facts only — never paste raw sub-agent transcripts to the user.
+4. For quick 1–2 file lookups, handle directly instead of spawning a sub-agent.
+
+## Red Flags — STOP
+- Dumping 15 raw search hits into the primary reasoning thread.
+- Spawning a sub-agent with a vague prompt like "check the repo."
+
+## Example
+- ✅ Read-only sub-agent checks all API routes → returns 6-line table with `file:line`.
+- ❌ Main thread reads 20 route files inline, triggering context compaction mid-fix.

@@ -5,16 +5,21 @@ description: Use when writing, reviewing, or running SQL, Prisma, Drizzle, Alemb
 
 # DB Migration Guard
 
-Treat schema changes as irreversible in production until proven otherwise.
+> **Iron Law:** `TREAT EVERY SCHEMA CHANGE AS IRREVERSIBLE IN PRODUCTION UNTIL PROVEN SAFE.`
 
 ## Checklist
 
-1. **Destructive ops:** Flag `DROP TABLE`, `DROP COLUMN`, narrowing column types, or truncates. Prefer expand-and-contract (add new → backfill → switch reads → drop later).
-2. **Table locks & downtime:** Flag non-concurrent index builds or `ALTER TABLE ... NOT NULL` with defaults on large tables (check DB-version behavior).
-3. **Missing indexes:** Verify foreign keys and new `WHERE`/`JOIN`/`ORDER BY` columns have matching indexes.
-4. **Nullability & defaults:** Ensure existing rows remain valid during rolling deploys where old and new app code run simultaneously.
-5. **Rollback path:** Confirm a working `down` migration (or document the exact forward-fix strategy if irreversible).
+1. **Destructive ops:** Flag `DROP TABLE`, `DROP COLUMN`, narrowing types, or truncates. Use expand-and-contract (add → backfill → switch reads → drop later).
+2. **Locks & downtime:** Flag non-concurrent indexes or `NOT NULL` defaults on large tables (verify DB-version behavior).
+3. **Missing indexes:** Confirm foreign keys and new `WHERE`/`JOIN`/`ORDER BY` columns are indexed.
+4. **Rolling deploy safety:** Verify old and new app code both work while the migration runs.
+5. **Rollback path:** Confirm a working `down` migration or documented forward-fix plan.
 
-## Output Format
+## Red Flags — STOP
+- Dropping/renaming a column in the same deploy that removes its code reference.
+- Adding a blocking index on a high-traffic table without concurrent mode.
 
-Report: **Risk Level** (`LOW`/`MEDIUM`/`HIGH`), **Findings** (with line refs), and **Safer Rollout Steps**.
+## Output Format & Example
+**Risk Level** (`LOW`/`MEDIUM`/`HIGH`), **Findings** (line refs), **Safer Rollout Steps**.
+- ✅ Add nullable `full_name` → backfill → dual-write → drop legacy column in next release.
+- ❌ `ALTER TABLE users RENAME COLUMN name TO full_name;` in a single live deploy.

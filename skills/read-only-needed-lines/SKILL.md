@@ -5,15 +5,23 @@ description: Use when exploring codebases or inspecting large files to cut unnec
 
 # Read Only Needed Lines
 
-Treat the context window like scarce RAM. Never read whole files blindly.
+> **Iron Law:** `GREP FIRST, READ BOUNDED RANGES, AND SKIP NOISE FILES.`
 
 ## Protocol
 
-1. **Locate before reading:** Use `grep`, ripgrep, or symbol search to find exact file paths and line numbers first.
-2. **Bounded reads only:** Request targeted line ranges (typically 40–150 lines around the hit), never full 1,000+ line files unless editing the whole file.
-3. **Auto-skip noise:** Never read unless explicitly asked:
+1. **Locate first:** Use `grep`, ripgrep, or symbol search to get exact paths and line numbers.
+2. **Bound reads:** Inspect 40–150 lines around the hit — not whole 1,000+ line files unless rewriting the whole file.
+3. **Auto-skip noise** (unless explicitly asked):
    - Lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `uv.lock`, `Cargo.lock`)
    - Build/bundle outputs (`dist/`, `build/`, `.next/`, `*.min.js`, `*.map`)
-   - Large generated data/snapshots/CSV/JSON dumps
-4. **No re-reads:** Don't re-read a file section that is already in context and unchanged.
-5. **Stop early:** Once you have the exact contract, caller, or bug location, stop exploring and act.
+   - Large generated snapshots/CSV/JSON dumps
+4. **No re-reads:** Don't re-open unchanged ranges already in context.
+5. **Stop early:** Once you know the contract/caller/bug line, act immediately.
+
+## Red Flags — STOP
+- Calling `read_file` without `StartLine`/`EndLine` on a huge file.
+- Reading `package-lock.json` or `dist/` bundles to debug app logic.
+
+## Example
+- ✅ `grep -n "refreshToken"` → read lines 80–140 of `auth.ts` only.
+- ❌ Load all 1,400 lines of `auth.ts` when only 1 helper is relevant.

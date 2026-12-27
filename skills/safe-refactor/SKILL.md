@@ -5,16 +5,26 @@ description: Use when restructuring, renaming, splitting, or modernizing existin
 
 # Safe Refactor
 
-Preserve behavior first. Move in small, verified slices.
+> **Iron Law:** `ONE VERIFIED SLICE AT A TIME — NEVER MIX REFACTORS WITH BEHAVIOR CHANGES.`
 
 ## Protocol
 
-1. **Map callers first:** Search all imports, references, and public exports of the code you plan to touch.
-2. **Confirm baseline:** Run the existing tests/typecheck before making changes so you know what already passes.
-3. **Plan thin slices:** Break the refactor into independent steps (e.g., extract helper → switch callers → remove dead code).
-4. **Execute one slice at a time:** Edit → run typecheck/tests → confirm green before starting the next slice.
-5. **Check diff discipline:** Do not mix behavior changes or bug fixes into the same refactor step.
+1. **Map callers first:** Find all imports, references, and public exports.
+2. **Confirm baseline:** Run existing tests/typecheck **before** editing so failures aren't misattributed.
+3. **Slice:** Split into tiny independent steps (extract helper → switch callers → delete dead code).
+4. **Step & verify:** Edit one slice → run typecheck/tests → confirm `exit 0` before starting the next slice.
+5. **Diff check:** Confirm zero unintended behavior edits or orphaned imports.
 
-## Exit Criteria
+## Common Excuses
+| Excuse | Reality |
+| :--- | :--- |
+| "I'll fix this bug while refactoring" | Mixing both makes regressions impossible to isolate. |
+| "Run tests at the very end" | Failures across 10 files take 5× longer to untangle. |
 
-Zero behavior regressions, no orphaned imports/dead code, and fresh passing test/typecheck output.
+## Red Flags — STOP
+- Changing return values, defaults, or edge-case behavior during a refactor.
+- Editing 5+ files before running a single check.
+
+## Example
+- ✅ Baseline green → extract `parseDate` → test green → switch 3 callers → test green → remove old code.
+- ❌ Rewrite 6 modules at once, change date parsing rules, and debug 14 failing tests afterward.

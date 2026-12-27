@@ -5,13 +5,21 @@ description: Use when upgrading npm, pip, Go, Cargo, or other dependencies — e
 
 # Safe Package Upgrade
 
-Never bump version numbers blindly. Read the changelog and verify actual usage first.
+> **Iron Law:** `READ THE CHANGELOG AND CHECK ACTUAL USAGE BEFORE BUMPING ANY VERSION.`
 
 ## Protocol
 
-1. Check the **current installed version** and the **target version** (prefer one major bump at a time).
-2. Read the release notes / migration guide for **breaking changes** between those two versions.
-3. Search the repo for every import/usage of the package and list which breaking changes actually apply.
-4. Apply the upgrade + only the required migration edits (prefer official codemods if available).
-5. Run install, typecheck, build, and tests — fix regressions immediately.
-6. Confirm lockfile diff only touches the intended package tree (and note any peer-dependency conflicts).
+1. Record the **current installed version** and **target version** (one major bump at a time).
+2. Check release notes / migration guide for **breaking changes** between those versions.
+3. Search the repo for every import/usage and flag which breaking changes actually hit your code.
+4. Apply the bump + only needed migration edits (prefer official codemods).
+5. Run install, typecheck, build, and tests; fix regressions immediately.
+6. Verify lockfile diff only touches the intended package tree and note peer-dep conflicts.
+
+## Red Flags — STOP
+- Running a blanket `upgrade-all` across 20 packages at once.
+- Changing version pins without reading major-version migration notes.
+
+## Example
+- ✅ Check `react-router` v6→v7 breaking changes → run codemod → build & tests exit 0.
+- ❌ Edit `package.json` to `"latest"`, run `npm install`, then whack-a-mole 18 errors.

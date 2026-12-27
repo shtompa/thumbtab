@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Validate all SKILL.md files and Python helpers
-        run: python3 scripts/validate-skills.py
+        run: python3 scripts/validate-skills.py --strict
       - name: Validate all plugin JSON manifests
         run: |
           python3 - <<'PY'
