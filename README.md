@@ -19,17 +19,6 @@ Most AI coding sessions waste tokens and accuracy in the same 3 ways:
 
 `autopilot` fixes all three with **35 small, plain-English `SKILL.md` playbooks** (~286 tokens avg/skill) that load only when needed via progressive disclosure — plus **7 zero-dependency Python helpers** that actually compress inputs before they reach the model.
 
-## How It Compares to `superpowers` & `gsd`
-
-| | **`obra/superpowers`** | **`gsd` (Get Shit Done)** | **`autopilot`** |
-| :--- | :--- | :--- | :--- |
-| **Core Focus** | Strict end-to-end engineering methodology | Spec-driven project orchestration (`.planning/`) | **Token savings + plain-English specialists** |
-| **Best For** | Full feature lifecycle with strict gates | Long multi-phase greenfield/brownfield builds | Everyday speed, cost cuts & single-task accuracy |
-| **Built-in Helpers** | Mostly markdown playbooks | Orchestration commands + state files | **7 zero-dep Python scripts** (`to_markdown`, `prep_image`, `compact_run`, `repo_map`, `triage_logs`, `list_local_skills`, `audit_skills`) |
-| **Skill Discovery** | Fixed lifecycle skills | Fixed `/gsd-*` workflow commands | **`using-best-skill`** (scans local + plugin + online skills) |
-| **File & Image → MD** | Not included | Not included | **Built-in** (`file-to-markdown`, `image-to-markdown`) |
-| **Use Together?** | — | — | **Yes** — drop-in companion to both |
-
 ## How a Task Runs on `autopilot`
 
 ```mermaid
