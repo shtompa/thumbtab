@@ -1,8 +1,45 @@
 # autopilot
 
-**35 lean, plain-English AI agent skills** for spending fewer tokens, shipping fewer bugs, and running every engineering task on rails.
+**35 lean, plain-English AI agent skills** for spending fewer tokens, fighting context rot, and shipping cleaner code on rails.
 
 Works with **Google Antigravity**, **Claude Code**, **OpenAI Codex CLI**, **Cursor**, and any agent that reads `SKILL.md`.
+
+![Skills](https://img.shields.io/badge/skills-35-blue)
+![Zero Dependencies](https://img.shields.io/badge/scripts-Python%20stdlib-green)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
+
+---
+
+## Why `autopilot`?
+
+Most AI coding sessions waste tokens and accuracy in the same 3 ways:
+1. **Context bloat** — reading whole files, raw PDFs, uncompressed screenshots, and 500-line test logs.
+2. **Guess-and-patch loops** — coding before clarifying, guessing outdated APIs, or skipping verification.
+3. **Heavyweight overhead** — giant system prompts loaded on every single turn.
+
+`autopilot` fixes all three with **35 small, plain-English `SKILL.md` playbooks** (~286 tokens avg/skill) that load only when needed via progressive disclosure — plus **7 zero-dependency Python helpers** that actually compress inputs before they reach the model.
+
+## How It Compares to `superpowers` & `gsd`
+
+| | **`obra/superpowers`** | **`gsd` (Get Shit Done)** | **`autopilot`** |
+| :--- | :--- | :--- | :--- |
+| **Core Focus** | Strict end-to-end engineering methodology | Spec-driven project orchestration (`.planning/`) | **Token savings + plain-English specialists** |
+| **Best For** | Full feature lifecycle with strict gates | Long multi-phase greenfield/brownfield builds | Everyday speed, cost cuts & single-task accuracy |
+| **Built-in Helpers** | Mostly markdown playbooks | Orchestration commands + state files | **7 zero-dep Python scripts** (`to_markdown`, `prep_image`, `compact_run`, `repo_map`, `triage_logs`, `list_local_skills`, `audit_skills`) |
+| **Skill Discovery** | Fixed lifecycle skills | Fixed `/gsd-*` workflow commands | **`using-best-skill`** (scans local + plugin + online skills) |
+| **File & Image → MD** | Not included | Not included | **Built-in** (`file-to-markdown`, `image-to-markdown`) |
+| **Use Together?** | — | — | **Yes** — drop-in companion to both |
+
+## How a Task Runs on `autopilot`
+
+```mermaid
+flowchart LR
+    A["Task"] --> B["using-best-skill\n(pick 1 best skill)"]
+    B --> C["Compress Inputs\nrepo-mapper / file-to-md / image-to-md"]
+    C --> D["Clarify & Plan\nask-before-coding / plan-token-budget"]
+    D --> E["Execute Cleanly\ndiff-only-editor / tests-first"]
+    E --> F["Verify & Ship\nverify-before-done / write-pr-and-commit"]
+```
 
 ## Quick Install
 
@@ -46,6 +83,14 @@ cd autopilot
 # Preview without copying
 ./install.sh --tool all --scope global --dry-run
 ```
+
+## Recommended Starter Stacks
+
+Don't know where to start? Install one small combo first:
+
+- **Maximum Token Savings:** `using-best-skill`, `file-to-markdown`, `image-to-markdown`, `shorten-command-output`, `repo-mapper`, `read-only-needed-lines`, `short-answers`
+- **Bug-Fixing Stack:** `root-cause-debugger`, `error-log-triager`, `check-what-breaks`, `verify-before-done`
+- **Clean Feature Shipping:** `ask-before-coding`, `tests-first`, `diff-only-editor`, `security-diff-review`, `write-pr-and-commit`
 
 ## Skill Catalog, Token Savings & Performance Impact (35)
 
@@ -102,11 +147,20 @@ cd autopilot
 | [`plain-english-docs`](skills/plain-english-docs/SKILL.md) | Strips stiff AI-sounding prose from READMEs/docs and verifies code snippets match the repo. | **20–40%** shorter, clearer docs | Faster onboarding and zero broken copy-paste commands. |
 | [`test-ai-prompts`](skills/test-ai-prompts/SKILL.md) | Builds small deterministic + rubric evals for LLM prompts and reports score deltas. | Indirect (prevents regression debugging) | Catches silent prompt/model quality drops before shipping. |
 
-## Validate Locally
+## Security & Validation
+
+All 7 bundled helper scripts are **pure Python 3 stdlib** — no hidden network calls, no third-party dependencies, and no credential access. Optional converters (`pymupdf4llm`, `markitdown`, `docling`, `tesseract`, Pillow) are only used if you already installed them yourself.
+
+Run the validator anytime:
 
 ```bash
 python3 scripts/validate-skills.py
+python3 skills/skill-auditor/scripts/audit_skills.py skills
 ```
+
+## Contributing
+
+New skills should stay lean (≤ 120 lines), use plain-English kebab-case names, include clear trigger phrases in YAML frontmatter, and pass `python3 scripts/validate-skills.py`.
 
 ## License
 
