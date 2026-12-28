@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 <!--
 using-best-skill bootstrap rule (native Antigravity plugin channel).
 

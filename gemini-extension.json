@@ -1,6 +1,6 @@
 {
   "name": "thumbtab",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "35 lean, plain-English AI agent skills for saving tokens, converting files/images to Markdown, and shipping cleaner code.",
   "repository": "https://github.com/shtompa/thumbtab",
   "contextFileName": "GEMINI.md"

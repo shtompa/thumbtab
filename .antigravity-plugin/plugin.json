@@ -1,11 +1,14 @@
 {
   "name": "thumbtab",
   "displayName": "ThumbTab",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "35 lean, plain-English AI agent skills for spending fewer tokens, fighting context rot, converting files/images to Markdown, and shipping cleaner code.",
+  "author": {
+    "name": "shtompa",
+    "url": "https://github.com/shtompa"
+  },
   "logo": "assets/logo.svg",
   "repository": "https://github.com/shtompa/thumbtab",
-  "license": "MIT",
   "suggestedPrompts": [
     "Find the best skill for this task using using-best-skill",
     "Convert this PDF or screenshot into clean Markdown to save tokens",

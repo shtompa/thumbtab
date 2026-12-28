@@ -1,7 +1,13 @@
 {
   "name": "thumbtab",
   "displayName": "ThumbTab",
+  "version": "1.0.1",
   "description": "35 lean, plain-English AI agent skills for spending fewer tokens, fighting context rot, converting files/images to Markdown, and shipping cleaner code across Antigravity, Claude Code, Cursor, and Codex.",
+  "author": {
+    "name": "shtompa",
+    "url": "https://github.com/shtompa"
+  },
+  "repository": "https://github.com/shtompa/thumbtab",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Find the best skill for this task using using-best-skill",

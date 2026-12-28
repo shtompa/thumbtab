@@ -2,6 +2,14 @@
 
 All notable changes to **thumbtab** are documented here.
 
+## [1.0.1] - 2026-12-28
+
+### Fixed
+- **Antigravity rule activation:** added `trigger: always_on` YAML frontmatter to `rules/using-best-skill.md` so Antigravity actually loads the router rule (`rules 0` → `rules 1` in `agy plugin validate`).
+- **Claude Code strict hook validation:** quoted `${CLAUDE_PLUGIN_ROOT}/hooks/session-start` in `hooks/hooks.json` so paths with spaces don't split and `claude plugin validate . --profile directory --strict` passes with zero warnings.
+- **Hook context cleanup:** stripped leading YAML frontmatter in `hooks/session-start` before injecting `rules/using-best-skill.md` into `additionalContext`.
+- **Manifest alignment:** synced `version`, `author`, and `repository` across `plugin.json` and `.antigravity-plugin/plugin.json` (removed unknown top-level `license` field from `.antigravity-plugin/plugin.json`), updated `.cursor-plugin/plugin.json` to use object `author` and `logo: "./assets/logo.svg"`, and bumped all manifests to `1.0.1`.
+
 ## [1.0.0] - 2026-12-28
 
 ### Added
