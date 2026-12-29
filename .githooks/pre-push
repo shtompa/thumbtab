@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Pre-push safety gate: block direct pushes to protected base branches
+# and run strict repository validation before pushing.
+
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  if [[ "$remote_ref" == "refs/heads/main" || "$remote_ref" == "refs/heads/master" ]]; then
+    echo "ERROR: direct pushes to ${remote_ref#refs/heads/} are blocked." >&2
+    echo "       Create a feature/chore branch and open a pull request instead." >&2
+    exit 1
+  fi
+done
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+python3 scripts/validate-skills.py --strict
+python3 -m unittest discover -s tests
