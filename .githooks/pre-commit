@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Pre-commit security and quality checks (zero external dependencies).
+# Activate with: git config core.hooksPath .githooks
+
+MAX_BYTES=$((5 * 1024 * 1024))
+failed=0
+
+staged_files=()
+while IFS= read -r file; do
+  if [[ -n "$file" ]]; then
+    staged_files+=("$file")
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACMR)
+
+if [[ ${#staged_files[@]} -eq 0 ]]; then
+  exit 0
+fi
+
+# 1. Block forbidden files and oversized blobs
+for file in "${staged_files[@]}"; do
+  base="$(basename "$file")"
+  case "$base" in
+    .env|.env.*)
+      case "$base" in
+        .env.example|.env.sample|.env.template) ;;
+        *)
+          echo "ERROR: refusing to commit env/secret file: $file" >&2
+          failed=1
+          ;;
+      esac
+      ;;
+    *.pem|*.key|*.p12|*.pfx|*.keystore|id_rsa|id_rsa.*|id_ed25519|id_ed25519.*|serviceAccount*.json|credentials*.json|NOTES.md|HANDOFF.md)
+      echo "ERROR: refusing to commit restricted file: $file" >&2
+      failed=1
+      ;;
+  esac
+
+  if [[ -f "$file" ]]; then
+    size=$(wc -c < "$file" | tr -d '[:space:]')
+    if [[ "$size" -gt "$MAX_BYTES" ]]; then
+      echo "ERROR: file exceeds 5 MB limit ($size bytes): $file" >&2
+      failed=1
+    fi
+  fi
+done
+
+# 2. Block merge conflict markers in staged additions
+if git diff --cached --unified=0 | grep -nE '^\+(<{7}|={7}|>{7})( |$)' >/dev/null 2>&1; then
+  echo "ERROR: merge conflict markers found in staged changes." >&2
+  failed=1
+fi
+
+# 3. Scan staged additions for high-confidence secret patterns
+secret_regex='(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|sk-[A-Za-z0-9]{32,}|sk-ant-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[0-9A-Za-z-]+|BEGIN [A-Z ]*PRIVATE KEY)'
+if git diff --cached --unified=0 -- ':(exclude).githooks/pre-commit' | grep -E '^\+' | grep -vE '^\+\+\+' | grep -qE "$secret_regex"; then
+  echo "ERROR: possible secret or private key detected in staged diff." >&2
+  echo "       Remove it before committing (do not bypass hooks)." >&2
+  failed=1
+fi
+
+# 4. Syntax checks on staged code/config files
+for file in "${staged_files[@]}"; do
+  [[ -f "$file" ]] || continue
+  case "$file" in
+    *.py)
+      if ! python3 -m py_compile "$file"; then
+        echo "ERROR: Python syntax check failed: $file" >&2
+        failed=1
+      fi
+      ;;
+    *.json)
+      if ! python3 -m json.tool "$file" >/dev/null; then
+        echo "ERROR: JSON validation failed: $file" >&2
+        failed=1
+      fi
+      ;;
+    *.sh|hooks/session-start|.githooks/*)
+      if ! bash -n "$file"; then
+        echo "ERROR: Shell syntax check failed: $file" >&2
+        failed=1
+      fi
+      ;;
+  esac
+done
+
+exit "$failed"

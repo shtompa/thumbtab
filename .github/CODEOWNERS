@@ -1,0 +1,12 @@
+# Default owner for all files
+* @shtompa
+
+# Explicit ownership for security-sensitive and CI/governance paths
+/.github/ @shtompa
+/.githooks/ @shtompa
+/SECURITY.md @shtompa
+/hooks/ @shtompa
+/rules/ @shtompa
+/scripts/ @shtompa
+/install.sh @shtompa
+/install.ps1 @shtompa
